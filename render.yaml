@@ -1,0 +1,31 @@
+services:
+  # Backend API Service
+  - type: web
+    name: fullstack-app-api
+    env: node
+    buildCommand: npm install && cd server && npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        value: mongodb+srv://dark2291_db_user:2MCzDA3IeqS87YPY@cluster0.eepqnff.mongodb.net/fullstack-render-app?appName=Cluster0
+      - key: JWT_SECRET
+        value: your_production_jwt_secret_key_should_be_very_long_and_random
+      - key: CLIENT_URL
+        value: https://your-frontend-url.onrender.com
+    healthCheckPath: /api/health
+    autoDeploy: true
+
+  # Frontend Static Site (optional - can be served by Express)
+  # Uncomment if you want to deploy frontend separately
+  # - type: web
+  #   name: fullstack-app-frontend
+  #   env: static
+  #   buildCommand: cd client && npm install && npm run build
+  #   staticPublishPath: ./client/dist
+  #   envVars:
+  #     - key: VITE_API_URL
+  #       value: https://your-api-url.onrender.com
